@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <title>Virtual DaVinci Resolve Speed Editor</title>
+  <link rel="stylesheet" href="/static/css/panel.css?v=jog4" />
+</head>
+<body>
+  <div class="app" id="app">
+    <header class="toolbar" id="toolbar">
+      <div class="toolbar-panel" id="toolbarPanel" role="dialog" aria-label="Panel settings">
+        <div class="toolbar-row">
+          <label class="toggle">
+            <input type="checkbox" id="sendToOs" checked />
+            <span>Send to OS</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="autoFocusResolve" />
+            <span>Auto-focus Resolve</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="soundToggle" checked />
+            <span>Sound</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="helpToggle" />
+            <span>Help</span>
+          </label>
+          <label class="toggle feel">
+            <span>Jog</span>
+            <select id="jogFeel" aria-label="Jog feel">
+              <option value="precise">Precise</option>
+              <option value="normal" selected>Normal</option>
+              <option value="fast">Fast</option>
+            </select>
+          </label>
+        </div>
+        <div class="toolbar-row">
+          <span id="connStatus" class="status disconnected">Disconnected</span>
+          <span id="focusStatus" class="focus-status" aria-live="polite"></span>
+          <div class="toolbar-actions">
+            <button type="button" id="focusResolveBtn" class="toolbar-btn">Focus Resolve</button>
+            <button type="button" id="lockLayoutBtn" class="toolbar-btn">Lock</button>
+            <button type="button" id="fullscreenBtn" class="toolbar-btn" title="Fullscreen (F)">Fullscreen</button>
+          </div>
+        </div>
+      </div>
+      <button type="button" class="toolbar-fab" id="toolbarToggle" aria-label="Settings" aria-expanded="false" title="Settings">
+        <span class="fab-gear" aria-hidden="true"></span>
+      </button>
+    </header>
+
+    <div id="orientBanner" class="orient-banner" hidden>
+      Otoč zařízení na šířku (landscape)
+      <button type="button" id="orientLockBtn" class="toolbar-btn">Zkusit zamknout</button>
+    </div>
+
+    <div class="stage" id="stage">
+      <div class="panel" id="panel" role="application" aria-label="DaVinci Resolve Speed Editor">
+        <div class="panel-sheen" aria-hidden="true"></div>
+        <div class="panel-brand">
+          <span class="brand-left">DAVINCI RESOLVE <em>SPEED EDITOR</em></span>
+          <span class="brand-right">
+            <img class="bmd-logo" src="/static/bdlogo.png" alt="Blackmagic Design" draggable="false" />
+          </span>
+        </div>
+
+        <div class="panel-body">
+          <section class="cluster edit-top" aria-label="Edit inserts">
+            <button type="button" class="key" data-key="smart_insrt">
+              <span class="lbl"><span class="primary">SMART INSRT</span><span class="secondary">CLIP</span></span>
+            </button>
+            <button type="button" class="key" data-key="appnd">
+              <span class="lbl"><span class="primary">APPND</span><span class="secondary">CLIP</span></span>
+            </button>
+            <button type="button" class="key" data-key="ripl_owr">
+              <span class="lbl"><span class="primary">RIPL O/WR</span></span>
+            </button>
+            <button type="button" class="key" data-key="close_up">
+              <span class="lbl"><span class="primary">CLOSE UP</span><span class="secondary">YPOS</span></span>
+            </button>
+            <button type="button" class="key" data-key="place_on_top">
+              <span class="lbl"><span class="primary">PLACE<br>ON TOP</span></span>
+            </button>
+            <button type="button" class="key" data-key="src_owr">
+              <span class="lbl"><span class="primary">SRC O/WR</span></span>
+            </button>
+          </section>
+
+          <section class="cluster tools" aria-label="Tools">
+            <button type="button" class="key" data-key="esc">
+              <span class="lbl"><span class="primary">ESC</span><span class="secondary">UNDO</span></span>
+            </button>
+            <button type="button" class="key" data-key="sync_bin">
+              <span class="lbl"><span class="primary">SYNC BIN</span></span>
+            </button>
+            <button type="button" class="key" data-key="audio_level">
+              <span class="lbl"><span class="primary">AUDIO<br>LEVEL</span><span class="secondary">MARK</span></span>
+            </button>
+            <button type="button" class="key key-red" data-key="full_view">
+              <span class="lbl"><span class="primary">FULL VIEW</span><span class="secondary">RVW</span></span>
+            </button>
+            <button type="button" class="key" data-key="trans">
+              <span class="lbl"><span class="primary">TRANS</span><span class="secondary">TITLE</span></span>
+            </button>
+            <button type="button" class="key" data-key="split">
+              <span class="lbl"><span class="primary">SPLIT</span><span class="secondary">MOVE</span></span>
+            </button>
+            <button type="button" class="key has-led" data-key="snap" data-led="snap">
+              <span class="lbl"><span class="primary">SNAP</span><span class="secondary snap-icon" aria-hidden="true"></span></span>
+            </button>
+            <button type="button" class="key" data-key="ripl_del">
+              <span class="lbl"><span class="primary">RIPL DEL</span></span>
+            </button>
+          </section>
+
+          <section class="cluster modes" aria-label="Source and jog modes">
+            <button type="button" class="key key-wide has-led" data-key="source" data-led="source">
+              <span class="lbl"><span class="primary">SOURCE</span></span>
+            </button>
+            <button type="button" class="key key-wide has-led" data-key="timeline" data-led="timeline">
+              <span class="lbl"><span class="primary">TIMELINE</span></span>
+            </button>
+            <button type="button" class="key key-light has-led-bar" data-key="shtl" data-led="shtl">
+              <span class="led-bar"></span>
+              <span class="lbl"><span class="primary">SHTL</span></span>
+            </button>
+            <button type="button" class="key key-light has-led-bar" data-key="jog" data-led="jog">
+              <span class="led-bar"></span>
+              <span class="lbl"><span class="primary">JOG</span></span>
+            </button>
+            <button type="button" class="key key-light has-led-bar" data-key="scrl" data-led="scrl">
+              <span class="led-bar"></span>
+              <span class="lbl"><span class="primary">SCRL</span></span>
+            </button>
+          </section>
+
+          <section class="cluster trim" aria-label="Trim tools">
+            <button type="button" class="key key-light key-in-out" data-key="in">
+              <span class="lbl"><span class="primary">IN</span><span class="secondary">CLR</span></span>
+            </button>
+            <button type="button" class="key key-light key-in-out" data-key="out">
+              <span class="lbl"><span class="primary">OUT</span><span class="secondary">CLR</span></span>
+            </button>
+            <button type="button" class="key" data-key="trim_in">
+              <span class="lbl"><span class="primary">TRIM IN</span></span>
+            </button>
+            <button type="button" class="key" data-key="trim_out">
+              <span class="lbl"><span class="primary">TRIM OUT</span></span>
+            </button>
+            <button type="button" class="key" data-key="roll">
+              <span class="lbl"><span class="primary">ROLL</span><span class="secondary">SLIDE</span></span>
+            </button>
+            <button type="button" class="key" data-key="slip_src">
+              <span class="lbl"><span class="primary">SLIP SRC</span></span>
+            </button>
+            <button type="button" class="key" data-key="slip_dest">
+              <span class="lbl"><span class="primary">SLIP DEST</span></span>
+            </button>
+            <button type="button" class="key" data-key="trans_dur">
+              <span class="lbl"><span class="primary">TRANS DUR</span><span class="secondary">SET</span></span>
+            </button>
+            <button type="button" class="key" data-key="cut">
+              <span class="lbl"><span class="primary">CUT</span></span>
+            </button>
+            <button type="button" class="key" data-key="dis">
+              <span class="lbl"><span class="primary">DIS</span></span>
+            </button>
+            <button type="button" class="key" data-key="smth_cut">
+              <span class="lbl"><span class="primary">SMTH CUT</span></span>
+            </button>
+          </section>
+
+          <section class="cluster multicam" aria-label="Multicam and transport">
+            <button type="button" class="key has-led" data-key="cam_7" data-led="cam_7"><span class="lbl"><span class="primary">CAM 7</span></span></button>
+            <button type="button" class="key has-led" data-key="cam_8" data-led="cam_8"><span class="lbl"><span class="primary">CAM 8</span></span></button>
+            <button type="button" class="key has-led" data-key="cam_9" data-led="cam_9"><span class="lbl"><span class="primary">CAM 9</span></span></button>
+            <button type="button" class="key has-led" data-key="live_owr" data-led="live_owr">
+              <span class="lbl"><span class="primary">LIVE O/WR</span><span class="secondary">RND</span></span>
+            </button>
+            <button type="button" class="key has-led" data-key="cam_4" data-led="cam_4"><span class="lbl"><span class="primary">CAM 4</span></span></button>
+            <button type="button" class="key has-led" data-key="cam_5" data-led="cam_5"><span class="lbl"><span class="primary">CAM 5</span></span></button>
+            <button type="button" class="key has-led" data-key="cam_6" data-led="cam_6"><span class="lbl"><span class="primary">CAM 6</span></span></button>
+            <button type="button" class="key has-led" data-key="video_only" data-led="video_only">
+              <span class="lbl"><span class="primary">VIDEO<br>ONLY</span></span>
+            </button>
+            <button type="button" class="key has-led" data-key="cam_1" data-led="cam_1"><span class="lbl"><span class="primary">CAM 1</span></span></button>
+            <button type="button" class="key has-led" data-key="cam_2" data-led="cam_2"><span class="lbl"><span class="primary">CAM 2</span></span></button>
+            <button type="button" class="key has-led" data-key="cam_3" data-led="cam_3"><span class="lbl"><span class="primary">CAM 3</span></span></button>
+            <button type="button" class="key has-led" data-key="audio_only" data-led="audio_only">
+              <span class="lbl"><span class="primary">AUDIO<br>ONLY</span></span>
+            </button>
+            <button type="button" class="key key-stopplay" data-key="stop_play">
+              <span class="lbl"><span class="primary">STOP / PLAY</span></span>
+            </button>
+          </section>
+
+          <section class="cluster wheel-area" aria-label="Jog wheel">
+            <div class="wheel" id="jogWheel" tabindex="0" role="slider" aria-label="Jog wheel" aria-valuemin="-100" aria-valuemax="100" aria-valuenow="0">
+              <div class="wheel-shadow"></div>
+              <div class="wheel-rim"></div>
+              <div class="wheel-face" id="wheelFace">
+                <div class="wheel-dimple"></div>
+              </div>
+            </div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/socket.js?v=jog4"></script>
+  <script src="/static/js/click-sound.js?v=jog4"></script>
+  <script src="/static/js/cheatsheet.js?v=jog4"></script>
+  <script src="/static/js/panel.js?v=jog4"></script>
+  <script>
+    document.getElementById("orientLockBtn")?.addEventListener("click", () => {
+      document.getElementById("lockLayoutBtn")?.click();
+    });
+  </script>
+</body>
+</html>

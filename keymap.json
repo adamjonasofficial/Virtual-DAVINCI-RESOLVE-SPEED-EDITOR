@@ -1,0 +1,80 @@
+{
+  "keys": {
+    "smart_insrt": { "press": "f9", "double": "f9" },
+    "appnd": { "press": "shift+f12", "double": "shift+f12" },
+    "ripl_owr": { "press": "shift+f10" },
+    "close_up": { "press": null },
+    "place_on_top": { "press": null },
+    "src_owr": { "press": "f10" },
+    "esc": { "press": "escape", "double": "ctrl+z" },
+    "sync_bin": { "press": null },
+    "audio_level": { "press": null, "double": "m" },
+    "full_view": { "press": "shift+f", "double": "shift+f" },
+    "trans": { "press": "ctrl+t" },
+    "split": { "press": "ctrl+b" },
+    "snap": { "press": "n" },
+    "ripl_del": { "press": "shift+delete" },
+    "in": { "press": "i", "double": "alt+x" },
+    "out": { "press": "o", "double": "alt+x" },
+    "trim_in": { "press": null },
+    "trim_out": { "press": null },
+    "roll": { "press": null },
+    "slip_src": { "press": null },
+    "slip_dest": { "press": null },
+    "trans_dur": { "press": null },
+    "cut": { "press": "ctrl+shift+t" },
+    "dis": { "press": "ctrl+t" },
+    "smth_cut": { "press": null },
+    "cam_1": { "press": "1" },
+    "cam_2": { "press": "2" },
+    "cam_3": { "press": "3" },
+    "cam_4": { "press": "4" },
+    "cam_5": { "press": "5" },
+    "cam_6": { "press": "6" },
+    "cam_7": { "press": "7" },
+    "cam_8": { "press": "8" },
+    "cam_9": { "press": "9" },
+    "live_owr": { "press": null },
+    "video_only": { "press": null },
+    "audio_only": { "press": null },
+    "stop_play": { "press": "space" },
+    "source": { "press": "q" },
+    "timeline": { "press": "w" },
+    "shtl": { "press": null },
+    "jog": { "press": null },
+    "scrl": { "press": null }
+  },
+  "jog": {
+    "jog": {
+      "left": "left",
+      "right": "right",
+      "threshold": 4,
+      "max_steps": 3
+    },
+    "scrl": {
+      "left": "shift+left",
+      "right": "shift+right",
+      "threshold": 3,
+      "max_steps": 3
+    },
+    "shtl": {
+      "left": "j",
+      "right": "l",
+      "stop": "k",
+      "threshold": 12,
+      "max_steps": 1
+    }
+  },
+  "hold_jog": {
+    "trim_in": { "left": "left", "right": "right", "threshold": 4, "max_steps": 3 },
+    "trim_out": { "left": "left", "right": "right", "threshold": 4, "max_steps": 3 },
+    "roll": { "left": "left", "right": "right", "threshold": 4, "max_steps": 3 },
+    "slip_src": { "left": "left", "right": "right", "threshold": 4, "max_steps": 3 },
+    "slip_dest": { "left": "left", "right": "right", "threshold": 4, "max_steps": 3 },
+    "trans_dur": { "left": "left", "right": "right", "threshold": 4, "max_steps": 3 },
+    "audio_level": { "left": "ctrl+alt+shift+down", "right": "ctrl+alt+shift+up", "threshold": 8, "max_steps": 2 },
+    "close_up": { "left": "up", "right": "down", "threshold": 4, "max_steps": 3 },
+    "trans": { "left": "left", "right": "right", "threshold": 5, "max_steps": 3 },
+    "split": { "left": "comma", "right": "period", "threshold": 6, "max_steps": 1 }
+  }
+}

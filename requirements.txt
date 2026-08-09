@@ -1,0 +1,6 @@
+fastapi>=0.115.0
+uvicorn[standard]>=0.32.0
+pynput>=1.7.7
+pystray>=0.19.5
+Pillow>=10.0.0
+qrcode>=7.4.2

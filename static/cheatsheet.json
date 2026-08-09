@@ -1,0 +1,168 @@
+{
+  "legend": [
+    { "id": "1x", "label": "1×", "color": "#e88a9a", "desc": "Press once" },
+    { "id": "2x", "label": "2×", "color": "#b48ad4", "desc": "Double press" },
+    { "id": "1xH", "label": "1×H", "color": "#8fd4a0", "desc": "Hold + jog" },
+    { "id": "2xH", "label": "2×H", "color": "#5a9e6a", "desc": "Double-hold + jog" }
+  ],
+  "credit": "Hints adapted from Wolfram Esser Speed Editor Cheat Sheet (CC BY-SA 4.0)",
+  "keys": {
+    "smart_insrt": {
+      "hints": [
+        { "kind": "1x", "text": "Smart insert" },
+        { "kind": "2x", "text": "Whole clip" }
+      ]
+    },
+    "appnd": {
+      "hints": [
+        { "kind": "1x", "text": "Append" },
+        { "kind": "2x", "text": "Whole clip" }
+      ]
+    },
+    "ripl_owr": {
+      "hints": [{ "kind": "1x", "text": "Ripple overwrite" }]
+    },
+    "close_up": {
+      "hints": [
+        { "kind": "1x", "text": "Close up" },
+        { "kind": "1xH", "text": "Y position" }
+      ]
+    },
+    "place_on_top": {
+      "hints": [{ "kind": "1x", "text": "Place on top" }]
+    },
+    "src_owr": {
+      "hints": [{ "kind": "1x", "text": "Source overwrite" }]
+    },
+    "esc": {
+      "hints": [
+        { "kind": "1x", "text": "Escape / zoom out" },
+        { "kind": "2x", "text": "Undo" }
+      ]
+    },
+    "sync_bin": {
+      "hints": [{ "kind": "1x", "text": "Sync Bin" }]
+    },
+    "audio_level": {
+      "hints": [
+        { "kind": "1xH", "text": "Volume" },
+        { "kind": "2x", "text": "Marker" },
+        { "kind": "2xH", "text": "Marker color" }
+      ]
+    },
+    "full_view": {
+      "hints": [
+        { "kind": "1x", "text": "Full view" },
+        { "kind": "2x", "text": "Review" }
+      ]
+    },
+    "trans": {
+      "hints": [
+        { "kind": "1x", "text": "Add transition" },
+        { "kind": "1xH", "text": "Transition type" }
+      ]
+    },
+    "split": {
+      "hints": [
+        { "kind": "1x", "text": "Split / razor" },
+        { "kind": "1xH", "text": "Move clip" }
+      ]
+    },
+    "snap": {
+      "hints": [
+        { "kind": "1x", "text": "Toggle snap" },
+        { "kind": "2xH", "text": "Viewer zoom" }
+      ]
+    },
+    "ripl_del": {
+      "hints": [{ "kind": "1x", "text": "Ripple delete" }]
+    },
+    "in": {
+      "hints": [
+        { "kind": "1x", "text": "Mark In" },
+        { "kind": "2x", "text": "Clear In" }
+      ]
+    },
+    "out": {
+      "hints": [
+        { "kind": "1x", "text": "Mark Out" },
+        { "kind": "2x", "text": "Clear Out" }
+      ]
+    },
+    "trim_in": {
+      "hints": [{ "kind": "1xH", "text": "Trim in" }]
+    },
+    "trim_out": {
+      "hints": [{ "kind": "1xH", "text": "Trim out" }]
+    },
+    "roll": {
+      "hints": [
+        { "kind": "1xH", "text": "Roll" },
+        { "kind": "2xH", "text": "Slide" }
+      ]
+    },
+    "slip_src": {
+      "hints": [{ "kind": "1xH", "text": "Slip source" }]
+    },
+    "slip_dest": {
+      "hints": [{ "kind": "1xH", "text": "Slip dest" }]
+    },
+    "trans_dur": {
+      "hints": [
+        { "kind": "1xH", "text": "Trans duration" },
+        { "kind": "2x", "text": "Set default" }
+      ]
+    },
+    "cut": {
+      "hints": [{ "kind": "1x", "text": "Hard cut" }]
+    },
+    "dis": {
+      "hints": [{ "kind": "1x", "text": "Dissolve" }]
+    },
+    "smth_cut": {
+      "hints": [{ "kind": "1x", "text": "Smooth cut" }]
+    },
+    "cam_1": { "hints": [{ "kind": "1x", "text": "Cam 1" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "cam_2": { "hints": [{ "kind": "1x", "text": "Cam 2" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "cam_3": { "hints": [{ "kind": "1x", "text": "Cam 3" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "cam_4": { "hints": [{ "kind": "1x", "text": "Cam 4" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "cam_5": { "hints": [{ "kind": "1x", "text": "Cam 5" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "cam_6": { "hints": [{ "kind": "1x", "text": "Cam 6" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "cam_7": { "hints": [{ "kind": "1x", "text": "Cam 7" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "cam_8": { "hints": [{ "kind": "1x", "text": "Cam 8" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "cam_9": { "hints": [{ "kind": "1x", "text": "Cam 9" }, { "kind": "1xH", "text": "Live O/WR" }] },
+    "live_owr": {
+      "hints": [
+        { "kind": "1x", "text": "Live overwrite" },
+        { "kind": "2x", "text": "Random" }
+      ]
+    },
+    "video_only": {
+      "hints": [{ "kind": "1x", "text": "Video only" }]
+    },
+    "audio_only": {
+      "hints": [{ "kind": "1x", "text": "Audio only" }]
+    },
+    "stop_play": {
+      "hints": [{ "kind": "1x", "text": "Stop / Play" }]
+    },
+    "source": {
+      "hints": [
+        { "kind": "1x", "text": "Source viewer" },
+        { "kind": "2x", "text": "Zoom source" }
+      ]
+    },
+    "timeline": {
+      "hints": [{ "kind": "1x", "text": "Timeline" }]
+    },
+    "shtl": {
+      "hints": [{ "kind": "1x", "text": "Shuttle dial" }]
+    },
+    "jog": {
+      "hints": [{ "kind": "1x", "text": "Jog frames" }]
+    },
+    "scrl": {
+      "hints": [{ "kind": "1x", "text": "Scroll timeline" }]
+    }
+  }
+}
