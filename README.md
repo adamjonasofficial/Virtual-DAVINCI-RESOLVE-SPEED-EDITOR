@@ -118,6 +118,14 @@ This will:
 
 Optional Inno paths checked automatically under Program Files / `iscc` on `PATH`.
 
+## Publish to GitHub
+
+```bat
+publish.bat
+```
+
+Stages changes, commits (asks for a message), pushes to `main`, and optionally uploads `VirtualSpeedEditor-Setup-*.exe` as a GitHub Release (`gh` must be installed and logged in via `gh auth login`).
+
 ## Project layout
 
 ```
