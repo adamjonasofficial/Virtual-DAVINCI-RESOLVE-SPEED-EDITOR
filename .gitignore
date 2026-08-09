@@ -10,3 +10,6 @@ assets/app.ico
 .idea/
 .vscode/
 *.log
+
+# Local-only Windows helper scripts (not published to GitHub)
+*.bat

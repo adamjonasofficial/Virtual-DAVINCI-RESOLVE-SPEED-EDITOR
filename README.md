@@ -104,27 +104,14 @@ python server.py
 
 ## Building the installer
 
-```bat
-build.bat
-```
+From a local checkout (helpers are kept on the maintainer machine, not in this repo):
 
-This will:
+1. Install runtime + build deps: `pip install -r requirements.txt -r requirements-build.txt`
+2. Generate icon: `python scripts/make_icon.py`
+3. Build with PyInstaller: `python -m PyInstaller --noconfirm VirtualSpeedEditor.spec`
+4. If [Inno Setup 6](https://jrsoftware.org/isinfo.php) is installed, compile `installer/VirtualSpeedEditor.iss` → `dist/VirtualSpeedEditor-Setup-1.0.0.exe`
 
-1. Install runtime + build dependencies  
-2. Generate `assets/app.ico` from `assets/ico.png`  
-3. Build `dist\VirtualSpeedEditor\VirtualSpeedEditor.exe` with PyInstaller  
-4. If [Inno Setup 6](https://jrsoftware.org/isinfo.php) is installed → `dist\VirtualSpeedEditor-Setup-1.0.0.exe`  
-5. Otherwise → portable ZIP + `Install-VirtualSpeedEditor.bat`
-
-Optional Inno paths checked automatically under Program Files / `iscc` on `PATH`.
-
-## Publish to GitHub
-
-```bat
-publish.bat
-```
-
-Stages changes, commits (asks for a message), pushes to `main`, and optionally uploads `VirtualSpeedEditor-Setup-*.exe` as a GitHub Release (`gh` must be installed and logged in via `gh auth login`).
+Optional: maintainers can use local `build.bat` / `publish.bat` scripts (gitignored) to automate packaging and releases.
 
 ## Project layout
 
@@ -136,7 +123,7 @@ keymap.json             Shortcut map
 static/                 Web panel (HTML/CSS/JS)
 assets/ico.png          App artwork / icon source
 installer/*.iss         Inno Setup script
-build.bat               One-click Windows build
+scripts/                Icon + portable packaging helpers
 ```
 
 ## Customize shortcuts
